@@ -29,6 +29,10 @@
   args:
     chdir: /usr/share/nginx/
 
+- name: enable network connect
+  ansible.builtin.shell: setsebool -P httpd_can_network_connect 1
+  when: ansible_os_family == 'RedHat'
+
 - name: Start nginx service
   ansible.builtin.systemd_service:
     name: nginx

@@ -13,6 +13,10 @@
   args:
     chdir: /app
 
+- name: enable binary
+  ansible.builtin.shell: chcon -t bin_t /app/auth-service
+  when: ansible_os_family == 'RedHat'
+
 - name: Include systemd
   ansible.builtin.include_role:
     name: common
